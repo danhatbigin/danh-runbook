@@ -11,6 +11,7 @@ Cập nhật: 2026-11-29. File này ghi những gì đã chốt, đang treo và 
 | Chia sẻ | Chưa chia sẻ cho ai và chưa đưa lên thư viện plugin của BigIn; chờ kết quả thực địa | 29/11 |
 | Portal MiVida | Tạm gác toàn bộ; quay lại sau khi ổn định pipeline, tối ưu app trên store và build thêm app | 29/11 |
 | Nguồn dữ liệu design | Trạng thái đang research, chưa quyết nguồn trả phí nào (xem `plugins/danh-runbook/skills/design-brief/references/sources.md`) | 29/11 |
+| Mobbin Pro | Đã mua gói theo quý để thử nghiệm; chưa phải quyết định chọn nguồn. Đánh giá lại trước hạn gia hạn | 29/11 |
 
 ## Đang chờ
 
@@ -18,6 +19,8 @@ Cập nhật: 2026-11-29. File này ghi những gì đã chốt, đang treo và 
 |---|---|
 | GPLX hạng A, bản 2.0.8 | Keystore được kích hoạt để test vòng thanh toán cuối, rồi phát hành |
 | Áp runbook vào repo đầu tiên | Sau khi 2.0.8 phát hành, chạy trong repo GPLX: `/sdlc:start Apply the Danh runbook pack to this repo` |
+| Mobbin trong app Claude và Cowork | Owner của tổ chức BigIn duyệt yêu cầu thêm connector Mobbin (đã gửi 29/11) |
+| Mobbin trong Claude Code (máy Windows) | Plugin `mobbin@mobbin` đã cài; còn bước đăng nhập: `/mcp` → `plugin:mobbin:mobbin` → Authenticate |
 | Kiểm tra trên máy Mac | Khi bắt đầu dùng Mac: đăng nhập cùng tài khoản rồi chạy skill `machine-setup` |
 | Hỏi người bảo trì sdlc | Cách sdlc ghi chi phí (`spend`) và các giá trị hợp lệ của mục `design` trong `.sdlc/config.json` |
 
