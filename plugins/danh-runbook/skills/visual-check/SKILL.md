@@ -33,7 +33,7 @@ Use the repo's own tool first. Look for it in `docs/sdlc/setup.md`, the UI rules
 
 When the repo has no tool:
 
-- **Web.** Start the app the way the repo documents, against test data and never against a shared or production database. Drive a headless browser to each route or gallery specimen at each width and theme and save one PNG per combination. Stop every process the check started.
+- **Web.** Start the app the way the repo documents, against test data and never against a shared or production database. Drive a headless browser to each route or gallery specimen at each width and theme and save one PNG per combination. Stop every process the check started. For a static page or an HTML prototype, `../design-prototype/scripts/capture-screens.mjs` does this and writes an overflow report (it needs Playwright).
 - **Flutter, Android.** Run the app on an emulator or a connected device and save screenshots with `adb exec-out screencap -p`. Set dark mode and font scale through the device settings or `adb shell cmd uimode night yes` and `adb shell settings put system font_scale 1.3`; restore both afterwards.
 - **Flutter or native, iOS and iPadOS.** On a Mac only. Boot the reference simulators and save screenshots with `xcrun simctl io <device> screenshot <file>`. Switch appearance with `xcrun simctl ui <device> appearance dark`. On a machine that is not a Mac, record "iOS and iPadOS: not run (no Mac)" and leave the criterion open; do not infer the iOS result from Android.
 - **Shared widgets.** Where the repo has golden tests, update and read the goldens for the changed widgets as well.

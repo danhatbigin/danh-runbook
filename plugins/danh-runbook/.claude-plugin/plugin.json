@@ -1,9 +1,16 @@
 {
   "name": "danh-runbook",
-  "version": "0.1.0",
-  "description": "Danh's runbook for the sdlc playbook: how every project sizes, designs, verifies, reviews, ships and measures work on top of the sdlc plugin, on any machine.",
+  "version": "0.2.0",
+  "description": "Danh's runbook for the sdlc playbook: how every project sizes, designs, verifies, reviews, ships and measures work on top of the sdlc plugin, on any machine. Successor to danh-method.",
   "author": {
     "name": "Danh Nguyen"
   },
-  "keywords": ["sdlc", "runbook", "design", "mobile", "workflow"]
+  "keywords": [
+    "sdlc",
+    "runbook",
+    "design",
+    "mobile",
+    "workflow"
+  ],
+  "license": "UNLICENSED"
 }

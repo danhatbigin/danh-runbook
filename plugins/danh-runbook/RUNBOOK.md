@@ -15,6 +15,10 @@ These rules apply in a repository that has `.sdlc/config.json`. Elsewhere, see t
 9. Unattended work may continue through build, verify and review-fix rounds. It stops and writes a handoff before anything sdlc policy marks as needing a go-ahead: migrations, sensitive areas, CI, deploys, and product decisions the intent does not settle.
 10. Closing a change includes removing its worktree, deleting its merged branch and recording what it cost when the tool reports it.
 
-In a repository without `.sdlc/config.json`: say so, and offer `/sdlc:setup` followed by the skill `runbook-setup` before feature work. For work that is not a code change (research, writing, analysis) this runbook does not apply.
+11. Report honestly: what was skipped, what is unverified and who takes it, what the risks are. A skipped or blocked check is never reported as a pass.
 
-Skills in this plugin: `runbook` (the full rules by stage), `runbook-setup` (apply the pack to a repo), `design-brief`, `visual-check`, `sdlc-scorecard`, `machine-setup`.
+In a repository without `.sdlc/config.json`: say so, and offer `/sdlc:setup` followed by the skill `runbook-setup` before feature work.
+
+In a session that has no sdlc commands (the Claude desktop app, Cowork, a chat): do not change product code in an sdlc repository directly. Do the work that feeds a change instead: research, references and the design brief, a UX audit, a prototype in a scratch folder, the weekly scorecard, a runbook edit. When the outcome is a code change, write it as the request for `/sdlc:start` and say which repository it belongs to. Work that is not headed for a code change (writing, analysis, planning) is not bound by these rules.
+
+Skills in this plugin: `runbook` (the full rules by stage), `runbook-setup` (apply the pack to a repo), `design-brief`, `design-tokens`, `design-prototype`, `design-review`, `visual-check`, `sdlc-scorecard`, `machine-setup`.

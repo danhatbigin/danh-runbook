@@ -8,7 +8,7 @@ description: >
   sdlc. It gives the per-stage rules of Danh's runbook: sizing, design-first UI,
   verification rounds, review caps, shipping and close-out.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Danh runbook: rules by sdlc stage
@@ -38,12 +38,21 @@ A sweep (one rule applied to every screen) is its own change, with the rule enfo
 - For a change that removes or replaces a component for performance or cost: state the measurement, the decision (keep or remove) and what was ruled out. Do not plan an optimisation of a component whose removal the numbers already support.
 - For a UI change: run the skill `design-brief` and place its output in the change's document. No design brief, no UI plan.
 - For a new screen, a new visual rule or a new shared component, plan two changes:
-  1. **Design change.** Builds the screen as a specimen (in the repo's gallery, or as a standalone preview where the repo has none) from real shared components with fixture data. No data wiring, no routes that users reach. Acceptance criteria name the screenshots the product lead must approve: every state, both themes, each target width or device. Checks per round are the fast ones (typecheck, lint, the component and design tests).
+  1. **Design change.** Builds the screen as a specimen (in the repo's gallery, or as a standalone preview where the repo has none) from real shared components with fixture data, following the skill `design-prototype`; tokens are approved first through the skill `design-tokens`. No data wiring, no routes that users reach. Acceptance criteria name the screenshots the product lead must approve: every state, both themes, each target width or device. Checks per round are the fast ones (typecheck, lint, the component and design tests).
   2. **Ship change.** Cut after the design change merges. Wires the approved screen to data and actions. Its intent links the approved screenshots; a visual difference from them is a defect, not a design decision.
 - Write acceptance criteria that a test or a named manual check can decide. A criterion that needs eyes names the image that settles it.
+- Settle structure before surface (`references/structural-checklist.md`): every entry route and task is counted in real steps, three at most unless the product lead records an exception; one primary action per decision point; at most six blocks on a screen and six items in a block.
+- A change that writes data states its invariants and a write map (every writer, caller and job that touches each table) before any code (`references/data-invariants-template.md`). Without written invariants there is nothing to sweep and nothing to test against, and fixes arrive one case per review round.
+- An approval covers exactly what was shown. Do only the items the user named; never widen scope on an approval.
+- Open questions go to the product lead with a recommended option each. Product and UX decisions are the product lead's; technical and merge decisions are the owner's. One does not imply the other.
 
 ## Build
 
+- Classify a failure before fixing it (`references/failure-taxonomy.md`): environment, flaky, pre-existing, spec, test or code. Collect every failure from compiler, lint, tests and review into one ledger first, then fix by root-cause group. Only a code failure inside the change's scope counts against the fix budget.
+- A test is never changed to fit the code. When a locked test and the code disagree, fix the code or raise the spec question to the user.
+- Do not destroy work in progress: no reset, checkout, stash or clean over uncommitted work. Undo with a new commit. sdlc's guardrails enforce the destructive cases; `references/git-safety.md` has the rest (one branch or worktree per agent, shared environments).
+- Facts from Git and the code outrank a prompt's snapshot, which outranks a handoff. The user's decisions on scope outrank the current prompt, which outranks the requirements document. On an unexpected HEAD, stop and keep the work as it is.
+- Trace a defect to its mechanism before fixing: is it X; how is X handled and why does that cause the symptom; how does the platform or a reference implementation do X well. No blind fixes.
 - Use the commands in `.sdlc/config.json` exactly as written.
 - Run a shortened verify round only if the constitution allows it, and report it as shortened. Never present a shortened round as a full pass.
 - After changing a shared component, a frame or a screen, run the skill `visual-check` before the build is called done.
@@ -57,10 +66,21 @@ A sweep (one rule applied to every screen) is its own change, with the rule enfo
 - Fix by class: for a finding about a state or a rule, write the table of every case of the same kind (each field or state against each value), add tests for the table, then fix.
 - A high finding goes where the repo keeps recurring defects. A defect that returns a second time becomes a rule in `.claude/rules/` or a lint, proposed in the same change's Review section.
 - Changes in payment, auth or entitlement code get one human reviewer besides the agent reviews before they merge. Name that person in the handoff.
+- Review the whole pull request against its invariants, not the diff of the last fix. Label each finding new, returning or rejected, with its level of evidence (`references/regression-checklist.md`).
+- For an L change that writes data, review converges or brakes (`references/review-convergence.md`): done means two clean passes in a row on the same commit; three rounds that still produce a new major finding mean the contract is incomplete, so go back to the intent and its invariants, do not patch a fourth time.
+- Reviewers do not edit code. They read the diff and report.
+- Acceptance of what needs eyes follows the skill `design-review`, mode B.
+
+## Report
+
+- Reports are tables: issue, cause, result, solution (`references/report-formats.md`). Every report states what was skipped and what the risks are.
+- Statuses are honest. A skipped check outside documentation makes the result partial. An environment-blocked or spec-blocked check is not green. CI that did not run is not CI that passed. An old pass does not stand for a new HEAD.
+- Anything left unverified has an owner by role and a due date. If nobody took it, write "not taken".
 
 ## Ship
 
 - One pull request per change. Do not add a second change's commits to an open pull request; open another.
+- The owner receives one review package with the evidence (`references/review-package-template.md`), not findings one message at a time. Aim for two owner review rounds at most, and count them.
 - Run the full `test` command last, after the final edit, and quote its last line.
 - For a mobile release, follow the repo's deploy runbook (`deploy.runbook` in `.sdlc/config.json`). If the file is missing, stop and run `runbook-setup` for that item.
 - After merge: remove the change's worktree (`git worktree remove`, then `git worktree prune`), delete the merged local branch, and record the session's cost in the change's document if the tool reports one.
@@ -68,6 +88,18 @@ A sweep (one rule applied to every screen) is its own change, with the rule enfo
 ## Measure
 
 Once a week, or when the user asks how the workflow is doing, run the skill `sdlc-scorecard`. Propose at most three runbook changes from it. A runbook change in a repo is itself an sdlc change; a change to this plugin is proposed to the user as an edit to the plugin.
+
+## Unattended work and handoff
+
+End a session, and any stop during unattended work, with a handoff in the shape of `references/handoff-template.md`: real state from Git, what was decided without the user and why, what is unverified and who takes it, and the short command that resumes the work.
+
+## People
+
+When a person joins a repo, write their operator profile from `references/operator-profile-template.md` to `knowledge/people/<name>.md`: who they are (designer or developer), how to communicate with them, which gates they must pass, their Git limits and tools. Read it at the start of a session with that person. A designer is asked product questions in plain language and is never handed a command to run without one line of explanation.
+
+## References
+
+The reasons behind these rules, with the original wording, are in `references/principles.md`; use it when two rules seem to conflict. `references/design-workflow.md` has the design stages in full. `references/inherited-map.md` maps the terms of the inherited files to sdlc and lists what was not inherited.
 
 ## Things this runbook does not decide
 

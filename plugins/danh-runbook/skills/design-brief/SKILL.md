@@ -29,7 +29,7 @@ Stop as soon as there are three good ones. More references make a weaker brief.
 
 1. **Approved references** in the design system that match the pattern. These win over anything found later.
 2. **The product's own screens** that already solve a similar problem. Consistency with them beats an outside model.
-3. **Real shipped products.** Use a connected reference library when the session has one (a Mobbin or Refero connector, or a local design database the repo documents). Search by the pattern and the platform ("paywall iOS", "exam result screen", "list-detail iPad"), not by brand. With no such tool, search the web for the pattern, or ask the user for screenshots; say which was used.
+3. **Real shipped products.** Use a connected reference library when the session has one; `references/sources.md` says which source serves which purpose. Search by the pattern and the platform ("paywall iOS", "exam result screen", "list-detail iPad"), not by brand. With no such tool, search the web for the pattern, or ask the user for screenshots; say which was used.
 4. **Platform guidance** for each target: Material 3 on Android; Apple's Human Interface Guidelines on iOS and iPadOS, including size classes, multitasking, pointer and keyboard on iPad. Use the session's platform design skill if one is available. Quote the guideline by name; do not restate it from memory when it can be looked up.
 5. **One competitor**, the strongest app in the same category on the target store. Note what it does on this screen and what this product will do differently.
 
@@ -56,7 +56,8 @@ Place this block in the change's intent or spec. Keep it to one screen of text.
 | 3 | | | | |
 | C | <competitor> | | <what it does> | <what we do differently> |
 
-**Structure:** <regions in order, on the smallest target first; what changes on the widest>
+**Routes and tasks:** <each entry route and task with its real step count; three steps at most unless the product lead records an exception>
+**Structure:** <regions in order, on the smallest target first; what changes on the widest; one primary action per decision point>
 **States:** <loading, empty, error, success, plus the screen's own states>
 **Rules that apply:** <the spatial, overlay and platform rules from the design system this screen leans on>
 
