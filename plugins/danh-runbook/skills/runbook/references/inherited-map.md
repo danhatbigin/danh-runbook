@@ -48,7 +48,7 @@ danh-runbook 0.2.0 took over what was worth keeping from danh-method 0.5.0 and d
 | spec-guard, spec-lock, `@spec`, Spec Issue, BLOCKED-SPEC | sdlc's locked tests; a locked test that disagrees with the spec is raised to the user, never edited to pass |
 | HANDOFF | the handoff sdlc keeps for the change, in the shape of `handoff-template.md` |
 | codes such as A3.1, A5.1, D1, D2, W15, B6 | decision numbers from the original project; the rule beside them is what counts |
-| Superpowers skills (`writing-plans` and so on) | the matching sdlc step |
+| Superpowers skills (`writing-plans` and so on) | sdlc's adapted copy under the `sdlc:` name where one exists, otherwise the matching sdlc step |
 
 ## Not inherited, and why
 

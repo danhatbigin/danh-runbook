@@ -8,7 +8,7 @@ description: >
   approved references, real-product screens, platform guidance and one competitor,
   and writes the design brief block that the change's intent carries.
 metadata:
-  version: "0.1.0"
+  version: "0.3.0"
 ---
 
 # Design brief for a UI change
@@ -32,6 +32,8 @@ Stop as soon as there are three good ones. More references make a weaker brief.
 3. **Real shipped products.** Use a connected reference library when the session has one; `references/sources.md` says which source serves which purpose. Search by the pattern and the platform ("paywall iOS", "exam result screen", "list-detail iPad"), not by brand. With no such tool, search the web for the pattern, or ask the user for screenshots; say which was used.
 4. **Platform guidance** for each target: Material 3 on Android; Apple's Human Interface Guidelines on iOS and iPadOS, including size classes, multitasking, pointer and keyboard on iPad. Use the session's platform design skill if one is available. Quote the guideline by name; do not restate it from memory when it can be looked up.
 5. **One competitor**, the strongest app in the same category on the target store. Note what it does on this screen and what this product will do differently.
+
+**Candidates from the product's kit.** Where the design system names a block or template kit for the product (for example a shadcn/ui block library on a web product), also pull two or three candidate blocks for the screen from that kit, through its connector when the session has one. Show them as images side by side and let the product lead pick; record the pick and the date. A candidate is a starting structure: it is rebuilt on the product's tokens and shared components, and its source is not copied.
 
 For each reference record: product and screen, where it was seen (link, or tool and id), the platform, and the one thing to borrow. A reference describes a pattern: structure, order, states, behaviour. Never copy another product's artwork, illustrations, icons, wording or brand.
 

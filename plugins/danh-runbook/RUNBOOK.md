@@ -4,7 +4,7 @@ The sdlc plugin defines the playbook: its stages, gates and records. This runboo
 
 These rules apply in a repository that has `.sdlc/config.json`. Elsewhere, see the last section.
 
-1. Start and resume all work through `/sdlc:start`. A direct prompt, a pasted plan or a prompt file is input for the change's intent, not a way around the stages. When another plugin's process skill (brainstorming, planning, test-driven development, review) would run a pipeline of its own, use the matching sdlc step instead.
+1. Start and resume all work through `/sdlc:start`. A direct prompt, a pasted plan or a prompt file is input for the change's intent, not a way around the stages. sdlc carries its own adapted process skills under the `sdlc:` name (brainstorming, test-driven development and others). Where another plugin offers the same skill under its own name, use the `sdlc:` one inside a change, so that the stage gates and the records stay in one place.
 2. One change is one branch cut from the default branch and one pull request. Never stack a change on an unmerged one. Split a change that touches more than one surface (two apps, UI plus tooling, UI plus data model) before it starts.
 3. UI is settled before it ships. A UI change's intent carries a design brief (skill `design-brief`). A new screen or a visual rule is settled first in a design change whose acceptance is a set of approved screenshots; the ship change cites those screenshots.
 4. Before asking for a UI review, capture and measure the screens (skill `visual-check`). A UI review without images is incomplete, and the review record says so.
