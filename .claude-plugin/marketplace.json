@@ -1,0 +1,14 @@
+{
+  "name": "danh",
+  "description": "Danh Nguyen's plugins for running projects on the sdlc playbook.",
+  "owner": {
+    "name": "Danh Nguyen"
+  },
+  "plugins": [
+    {
+      "name": "danh-runbook",
+      "source": "./plugins/danh-runbook",
+      "description": "Danh's runbook for the sdlc playbook: sizing, design-first UI, visual checks, review caps, mobile releases, weekly scorecard and machine parity."
+    }
+  ]
+}

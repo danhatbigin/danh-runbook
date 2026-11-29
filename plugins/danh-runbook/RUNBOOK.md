@@ -1,0 +1,20 @@
+# Danh runbook for sdlc (always on)
+
+The sdlc plugin defines the playbook: its stages, gates and records. This runbook defines how Danh's projects run on that playbook. It never changes the plugin or a file the plugin owns (`.sdlc/state/**`, `.sdlc/baseline.md`, `.sdlc/scaffold.lock.json`, the generated block in `AGENTS.md`).
+
+These rules apply in a repository that has `.sdlc/config.json`. Elsewhere, see the last section.
+
+1. Start and resume all work through `/sdlc:start`. A direct prompt, a pasted plan or a prompt file is input for the change's intent, not a way around the stages. When another plugin's process skill (brainstorming, planning, test-driven development, review) would run a pipeline of its own, use the matching sdlc step instead.
+2. One change is one branch cut from the default branch and one pull request. Never stack a change on an unmerged one. Split a change that touches more than one surface (two apps, UI plus tooling, UI plus data model) before it starts.
+3. UI is settled before it ships. A UI change's intent carries a design brief (skill `design-brief`). A new screen or a visual rule is settled first in a design change whose acceptance is a set of approved screenshots; the ship change cites those screenshots.
+4. Before asking for a UI review, capture and measure the screens (skill `visual-check`). A UI review without images is incomplete, and the review record says so.
+5. Review stops at the repo's `review_rounds`. What remains becomes tickets in the change's Review section, unless the product lead asks for another round.
+6. Fix a finding by its class: list every case of the same kind, test the whole list, then fix. Record a high finding where the repo keeps its recurring defects, so that it becomes a rule.
+7. Decide whether a component stays or goes from measurements, before optimising it. The intent states the decision and the numbers behind it.
+8. Shortened verify rounds are allowed while building only where the repo's constitution allows them. The last run before a pull request is the full `test` command from `.sdlc/config.json`.
+9. Unattended work may continue through build, verify and review-fix rounds. It stops and writes a handoff before anything sdlc policy marks as needing a go-ahead: migrations, sensitive areas, CI, deploys, and product decisions the intent does not settle.
+10. Closing a change includes removing its worktree, deleting its merged branch and recording what it cost when the tool reports it.
+
+In a repository without `.sdlc/config.json`: say so, and offer `/sdlc:setup` followed by the skill `runbook-setup` before feature work. For work that is not a code change (research, writing, analysis) this runbook does not apply.
+
+Skills in this plugin: `runbook` (the full rules by stage), `runbook-setup` (apply the pack to a repo), `design-brief`, `visual-check`, `sdlc-scorecard`, `machine-setup`.
