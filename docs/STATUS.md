@@ -19,8 +19,8 @@ Cập nhật: 2026-11-29. File này ghi những gì đã chốt, đang treo và 
 |---|---|
 | GPLX hạng A, bản 2.0.8 | Keystore được kích hoạt để test vòng thanh toán cuối, rồi phát hành |
 | Áp runbook vào repo đầu tiên | Sau khi 2.0.8 phát hành, chạy trong repo GPLX: `/sdlc:start Apply the Danh runbook pack to this repo` |
-| Mobbin trong app Claude và Cowork | Owner của tổ chức BigIn duyệt yêu cầu thêm connector Mobbin (đã gửi 29/11) |
-| Mobbin trong Claude Code (máy Windows) | Plugin `mobbin@mobbin` đã cài; còn bước đăng nhập: `/mcp` → `plugin:mobbin:mobbin` → Authenticate |
+| Mobbin trong app Claude và Cowork | Tạm dừng theo quyết định 29/11. Yêu cầu gửi owner BigIn vẫn nằm trong hàng chờ |
+| Mobbin trong Claude Code (máy Windows) | Tạm dừng theo quyết định 29/11. Plugin `mobbin@mobbin` đã cài, chưa đăng nhập |
 | Kiểm tra trên máy Mac | Khi bắt đầu dùng Mac: đăng nhập cùng tài khoản rồi chạy skill `machine-setup` |
 | Hỏi người bảo trì sdlc | Cách sdlc ghi chi phí (`spend`) và các giá trị hợp lệ của mục `design` trong `.sdlc/config.json` |
 
