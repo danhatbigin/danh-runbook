@@ -30,7 +30,9 @@ Read `.sdlc/config.json`, `docs/sdlc/` (or the `docs_dir` it names), `.claude/ru
 |---|---|---|---|
 | 1 | Verify time measured: wall time of one full run of the `test` command, and of the whole verify order | `.sdlc/baseline.md` (read only) or the setup record | |
 | 2 | Verification policy: what a round may shorten while building, and that the last run before a pull request is full | `docs/sdlc/constitution.md` | |
-| 3 | Review cap | `review_rounds` in `.sdlc/config.json` | |
+| 3 | Review cap, 2 or 3 (sdlc 3.26 and later refuses more) | `review_rounds` in `.sdlc/config.json`, changed with `/sdlc:setup review-rounds` | |
+| 3b | UI evidence guard on for a repo with UI, so Ship refuses a UI change without images | `guards.ui_evidence` in `.sdlc/config.json`, through `/sdlc:setup settings` | |
+| 3c | Design mode: `builtin` (this runbook's design skills lead) or `impeccable` | `design` in `.sdlc/config.json`, through `/sdlc:setup design` | |
 | 4 | UI rules of the runbook | a project-owned file in `.claude/rules/` scoped to the UI paths | |
 | 5 | Design-system additions: spatial rules, overlay choice, states, platform notes, approved references | `docs/sdlc/design-system.md` | |
 | 6 | Visual check: a documented way to capture and measure screens | `docs/sdlc/setup.md` or the UI rules file, plus the tool itself | |
@@ -38,7 +40,7 @@ Read `.sdlc/config.json`, `docs/sdlc/` (or the `docs_dir` it names), `.claude/ru
 | 8 | Recurring defects: one place where high findings are recorded | the file sdlc's review step already writes, if any | |
 | 9 | Definition of Done covers visual evidence for UI changes and device evidence for mobile changes | where sdlc's setup recorded it | |
 
-Skip item 4 to 6 and the UI part of 9 when the repo has no UI (`design-system.md` says so).
+Skip items 3b, 3c, 4 to 6 and the UI part of 9 when the repo has no UI (`design-system.md` says so). Lessons and rules go into the repo (`CLAUDE.md`, `.claude/rules/`, `knowledge/`), never only into the agent's memory; sdlc 3.24 and later copies memory lessons to `knowledge/memory/`.
 
 ## Step 2: decide with the user
 

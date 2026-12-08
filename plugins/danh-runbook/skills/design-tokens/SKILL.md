@@ -50,6 +50,8 @@ For a new set:
 - Radius by role (card, tile, popover, item), inner radius = outer radius minus the padding; not one number per screen.
 - With ui-ux-pro-max, use its suggestions as material to argue with; the rules above decide.
 
+**Approve a direction before tuning values.** The first round shows two or three complete directions side by side on the same components (each with its reference and one line on the feeling it aims for), and the product lead picks one. Only then tune single values, and batch every remark of a round into one revision. Ask for the hard constraints up front (borders or none, contrast floor, icon set, nav pattern) so they are not found one per round. Token sets approved one value at a time took 7 rounds on one product and 3 on another.
+
 ## 3. Build the Token Playground
 
 ```

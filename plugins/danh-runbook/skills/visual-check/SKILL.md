@@ -38,7 +38,15 @@ When the repo has no tool:
 - **Flutter or native, iOS and iPadOS.** On a Mac only. Boot the reference simulators and save screenshots with `xcrun simctl io <device> screenshot <file>`. Switch appearance with `xcrun simctl ui <device> appearance dark`. On a machine that is not a Mac, record "iOS and iPadOS: not run (no Mac)" and leave the criterion open; do not infer the iOS result from Android.
 - **Shared widgets.** Where the repo has golden tests, update and read the goldens for the changed widgets as well.
 
-Save images under `.sdlc/.work/shots/<change>/`, which git ignores. Name each file `<screen>-<state>-<target>-<theme>.png`.
+Where images go depends on whether anyone will cite them:
+
+- Images a product lead approves (a design change's acceptance, a token or gallery approval) and images a ship change cites go in the change's work folder, `<work>/ui/` (`.sdlc/state/<change>/ui/` in an integrated repo; `scaffold.py paths <change>` names it), and are committed, because the record must outlive the session.
+- Where `.sdlc/config.json` turns on `guards.ui_evidence`, sdlc's `ship.py` refuses a UI change without a before and an after image of each screen in the change's `## UI mapping`, named `<screen>-before.png` and `<screen>-after.png` in `<work>/ui/`. Make those two for every mapped screen in the same run, beside the full set.
+- Every other shot (a build-time check, a re-capture during a fix round) goes under `.sdlc/.work/shots/<change>/`, which git ignores.
+
+Name each file `<screen>-<state>-<target>-<theme>.png`. The change's document lists the images and their folder.
+
+**Browser for captures on Windows.** Playwright's bundled Chromium often does not match the installed Playwright version (seen with `chromium-1248` and Playwright 1.65). Launch the installed Edge with `chromium.launch({ channel: 'msedge' })` instead of downloading a browser, and install Playwright in a scratch folder outside the repo when the plan names no new dependency.
 
 Starting a dev server, an emulator or a simulator needs the user's go-ahead where the repo's local rules say so. Ask once for the whole check.
 

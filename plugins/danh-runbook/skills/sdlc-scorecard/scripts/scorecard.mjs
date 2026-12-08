@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Reads sdlc's event records (.sdlc/state/*.events.jsonl) and prints a scorecard. Read-only.
-import { readdirSync, readFileSync, existsSync } from 'node:fs'
+import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs'
 import { join, basename, resolve } from 'node:path'
 
 const args = process.argv.slice(2)
@@ -49,14 +49,36 @@ function median(list) {
 
 const changes = []
 const skipped = []
+// A change in flight keeps its event record in its worktree until it merges. Read the repo's
+// Claude Code worktrees too, and keep the first record found for each change.
+const sources = []
 for (const repo of repos) {
-  const dir = join(resolve(repo), '.sdlc', 'state')
+  const root = resolve(repo)
+  sources.push({ label: basename(root), dir: join(root, '.sdlc', 'state'), main: true, repo })
+  const wtRoot = join(root, '.claude', 'worktrees')
+  if (existsSync(wtRoot)) {
+    for (const wt of readdirSync(wtRoot)) sources.push({ label: basename(root), dir: join(wtRoot, wt, '.sdlc', 'state'), main: false, repo })
+  }
+}
+const seen = new Set()
+for (const { label, dir, main, repo } of sources) {
   if (!existsSync(dir)) {
-    skipped.push(`${repo}: no .sdlc/state`)
+    if (main) skipped.push(`${repo}: no .sdlc/state`)
     continue
   }
-  for (const file of readdirSync(dir).filter((f) => f.endsWith('.events.jsonl')).sort()) {
+  const files = readdirSync(dir)
+  // A change with a state document but no event record cannot be measured; name it so it is not missed.
+  for (const md of files.filter((f) => /^\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md$/.test(f))) {
+    const n = md.replace(/\.md$/, '')
+    if (main && !files.includes(`${n}.events.jsonl`) && !sources.some((o) => o.label === label && !o.main && existsSync(join(o.dir, `${n}.events.jsonl`)))) {
+      const mtime = statSync(join(dir, md)).mtimeMs
+      if (mtime >= sinceMs && mtime < untilMs) skipped.push(`${label}/${n}: no event record (state document only)`)
+    }
+  }
+  for (const file of files.filter((f) => f.endsWith('.events.jsonl')).sort()) {
     const name = file.replace(/\.events\.jsonl$/, '')
+    if (seen.has(`${label}/${name}`)) continue
+    seen.add(`${label}/${name}`)
     const events = []
     for (const line of readFileSync(join(dir, file), 'utf8').split('\n')) {
       if (!line.trim()) continue
@@ -87,14 +109,17 @@ for (const repo of repos) {
     const track = String(state.track || fromName || '?').toUpperCase()
     const stages = events.filter((e) => e.type === 'stage_entered')
     const reviewed = stages.some((e) => e.stage === 3)
-    const returns = stages.filter((e) => e.from === 3 && e.stage === 2).length
+    // A return is Review sending the change back with a failed gate. sdlc also moves 3 -> 2 with a
+    // passing gate to apply nits and re-verify; those are counted apart, not as rework.
+    const returns = stages.filter((e) => e.from === 3 && e.stage === 2 && e.gate === 'fail').length
+    const reverifies = stages.filter((e) => e.from === 3 && e.stage === 2 && e.gate !== 'fail').length
     let gap = { ms: 0, at: null }
     for (let i = 1; i < events.length; i++) {
       const d = events[i].ms - events[i - 1].ms
       if (d > gap.ms) gap = { ms: d, at: events[i - 1].ms }
     }
     changes.push({
-      repo: basename(resolve(repo)),
+      repo: label,
       name,
       track,
       tool: state.tool || null,
@@ -106,7 +131,8 @@ for (const repo of repos) {
       elapsedH: hours(end - start),
       reviewed,
       returns,
-      verified: events.filter((e) => e.type === 'verified').length,
+      reverifies,
+      verified: events.filter((e) => e.type === 'verified').length || (state.verified && state.verified.commit ? 1 : 0),
       blockers: events.filter((e) => e.type === 'blocker_raised').length,
       deviations: events.filter((e) => e.type === 'deviation_logged').length,
       gapH: hours(gap.ms),
@@ -134,6 +160,8 @@ const summary = {
   gapsOver3h: changes.filter((c) => c.gapH >= 3).length,
   blockers: changes.reduce((n, c) => n + c.blockers, 0),
   withSpend: changes.filter((c) => c.spend !== null).length,
+  threePlusReturns: changes.filter((c) => c.returns >= 3).length,
+  reverifies: changes.reduce((n, c) => n + c.reverifies, 0),
   skipped,
 }
 
@@ -153,7 +181,9 @@ if (!changes.length) {
   lines.push(`| Changes started | ${summary.changes} (${Object.entries(byTrack).map(([k, v]) => `${k} ${v}`).join(', ')}) |`)
   lines.push(`| Still open | ${summary.open} |`)
   lines.push(`| Went through review | ${summary.reviewed} |`)
-  lines.push(`| Returned to build after review | ${summary.returnedToBuild}${summary.returnedShare === null ? '' : ` (${summary.returnedShare}% of reviewed)`} |`)
+  lines.push(`| Returned to build after review (failed gate) | ${summary.returnedToBuild}${summary.returnedShare === null ? '' : ` (${summary.returnedShare}% of reviewed)`} |`)
+  lines.push(`| Changes with 3 or more returns | ${summary.threePlusReturns} |`)
+  lines.push(`| Re-verify after a passed review (nits) | ${summary.reverifies} |`)
   lines.push(`| Median elapsed, start to last event | ${summary.medianElapsedH} h |`)
   lines.push(`| Longest | ${summary.longestElapsed.elapsedH} h (${summary.longestElapsed.repo} ${summary.longestElapsed.name}) |`)
   lines.push(`| Changes with an idle gap of 3 h or more | ${summary.gapsOver3h} |`)

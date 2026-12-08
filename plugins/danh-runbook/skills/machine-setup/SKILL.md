@@ -21,7 +21,10 @@ Work check-first: run the check, report what is present, change only what is mis
 ## Step 1: account layer (syncs by itself)
 
 1. Confirm the Claude desktop app and the `claude` command are signed in with the same claude.ai account, not an API key. In a terminal: `claude --version`, then `claude plugin list`.
-2. This plugin should be listed as `danh-runbook@synced`. Account plugin sync needs a recent Claude Code; if the plugin is missing, update Claude Code, restart it and list again. If it is still missing, ask the user to check that the plugin is enabled on their claude.ai account.
+2. This plugin reaches a machine by one of two routes. Use one route per machine, not both, or the always-on rules load twice.
+   - **Git marketplace (Claude Code, updates itself).** The repo `danhatbigin/danh-runbook` is public, so no Git credentials are needed. `claude plugin marketplace add danhatbigin/danh-runbook`, then `claude plugin install danh-runbook@danh`. Turn on auto-update: `/plugin`, **Marketplaces**, `danh`, auto-update on. A new version arrives after the next session start; `/reload-plugins` applies it.
+   - **Account sync (desktop app and Cowork).** Listed as `danh-runbook@synced`. It changes only when a new `danh-runbook.plugin` is uploaded to the claude.ai account; it never updates from Git. Account plugin sync needs a recent Claude Code; if the plugin is missing, update Claude Code, restart it and list again, then check that the plugin is enabled on the account.
+   Compare the installed version (`claude plugin list`) with `version` in the repo's `plugins/danh-runbook/.claude-plugin/plugin.json` on GitHub. An older one means auto-update is off or the account copy was not re-uploaded.
 3. Nothing else is needed for skills, connectors and memory in the Claude apps: they follow the account.
 
 ## Step 2: the sdlc plugin
@@ -30,7 +33,7 @@ Each sdlc repo declares the sdlc marketplace and enables its plugins in the repo
 
 1. Open a terminal in one sdlc repo and start `claude`. Check that `/sdlc:start` exists.
 2. If it does not, read the marketplace and plugin names from that repo's `.claude/settings.json` and install them at user scope with `claude plugin marketplace add <owner/repo>` and `claude plugin install <plugin>@<marketplace>` for each enabled plugin. A private marketplace needs Git credentials on this machine (`gh auth login`).
-3. Record the sdlc version on this machine and compare it with `min_plugin_version` in the repo's `.sdlc/config.json`.
+3. Record the sdlc version on this machine and compare it with `min_plugin_version` in the repo's `.sdlc/config.json`, and with `scaffold_version` in each repo's `.sdlc/scaffold.lock.json`. List every repo behind the installed sdlc; each one is brought forward with `/sdlc:upgrade` on its own branch and pull request, never by editing sdlc's files by hand.
 
 ## Step 3: repositories
 

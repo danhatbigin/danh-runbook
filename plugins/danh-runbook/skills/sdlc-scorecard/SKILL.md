@@ -32,12 +32,14 @@ node <this skill's base directory>/scripts/scorecard.mjs <repo> [<repo> ...] [--
 |---|---|---|
 | Changes by track (S, M, L) | whether work is being cut small | more than one L per repo per week: split earlier |
 | Elapsed, start to done (median, longest) | calendar time a change stays open | an S over 1 hour or an M over half a day: look at its gaps |
-| Returned to build after review (share of reviewed changes, and returns per change) | rework that review causes | above half, or any change with three or more returns: read its findings for a missing rule |
+| Returned to build after review (failed gate only; share of reviewed changes, and returns per change) | rework that review causes. A 3 to 2 move with a passing gate is a nit fix and re-verify, counted apart | above half, or any change with three or more returns: read its findings for a missing rule |
 | Longest idle gap inside a change | waiting on a person, on a long verify, or overnight | a gap over 3 hours inside working hours: find what it waited for |
 | Verified events and blockers | how often the full check ran, and what stopped work | a blocker that repeats across changes belongs in `knowledge/gotchas/` |
-| Cost (`spend`) | tokens or money per change | empty everywhere: ask the sdlc maintainer how it is meant to be filled |
+| Cost (`spend`) | tokens or money per change | sdlc up to 3.27 always writes `spend: null` (`scripts/state.py`), so the column stays empty until sdlc fills it; record cost by hand in the change's document when the tool reports one |
 
 The records show when stages changed, not why. Before drawing a conclusion about one change, read its document (the Review section) and the day's log.
+
+The script also reads `.claude/worktrees/*/.sdlc/state` so that a change still in its worktree is counted, and lists under Skipped every change that has a state document but no event record. A worktree outside `.claude/worktrees` (a sibling folder) is not read: pass its path as a repo. In a separated layout, pass the workbench, where the records live.
 
 Numbers this script cannot give: time waiting for the owner's review after the pull request opened (ask the Git host), and the wall time of each verify run (read it from the change's document or the repo's log).
 
